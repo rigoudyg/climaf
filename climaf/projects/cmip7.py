@@ -44,7 +44,6 @@ translate_facet = {
     'frequency': None,
     'branding_suffix': None,
     'grid': 'grid_label',
-    'domain': "region",
     'variable': 'variable_id',
     'simulation': None,
     'root': None,
