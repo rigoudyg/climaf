@@ -25,7 +25,7 @@ from climaf.classes import cproject, calias, cfreqs, cdef
 root = None
 if atTGCC:
     # Declare a list of root directories for IPSL data at TGCC
-    root = "/ccc/work/cont003/cmip6/cmip6"
+    root = "/ccc/work/cont003/cmip7/cmip7"
 if onCiclad or onSpirit:
     # Declare a list of root directories for CMIP7 data on IPSL's meso center
     root = "/bdd"
@@ -80,7 +80,7 @@ if True:
 
     # ------------
     # -- Define the patterns
-    base_pattern = "${root}/MIP-DRS7/CMIP7/${mip}/${institute}/${model}/${experiment}/${realization}/${domain}/"
+    base_pattern = "${root}/CMIP7/${mip}/${institute}/${model}/${experiment}/${realization}/${domain}/"
     base_pattern += "${frequency}/${variable}/${branding_suffix}/${grid}/${version}/"
     base_pattern += "${variable}_${branding_suffix}_${frequency}_${domain}_${grid}_${model}_${experiment}_${realization}"
     patterns = [base_pattern + "_${PERIOD}" + ".nc", base_pattern + ".nc"]
