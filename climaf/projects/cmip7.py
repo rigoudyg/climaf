@@ -3,7 +3,7 @@
 """
 This module declares locations for searching data for CMIP7 outputs organized according to CMIP7 DRS
 
-Attributes for CMIP7 datasets are: root, mip, institute, model, experiment, realization, domain, frequency, branding_suffix, grid, version
+Attributes for CMIP7 datasets are: root, mip, institute, model, experiment, realization, dataset_domain, frequency, branding_suffix, grid, version
 
 
 Example for a CMIP7 dataset declaration ::
@@ -32,7 +32,7 @@ if onCiclad or onSpirit:
     # root="/ccc/work/cont003/cmip6/cmip6"
 if atCNRM:
     # Declare a list of root directories for CMIP7 data at CNRM
-    root = "/cnrm/cmip7/cmip7"
+    root = "/cnrm/cmip7/ar7-ft"
 
 # a dict translating CliMAF facets to CMIP7 facets (those known by intake)
 translate_facet = {
@@ -55,7 +55,7 @@ if True:
     # -- Declare a 'CMIP7 CliMAF project
     # ------------------------------------ >
     cproject('CMIP7', 'root', 'mip', 'institute', 'model',
-             'experiment', 'realization', 'domain', 'frequency', 'branding_suffix', 'grid', 'version',
+             'experiment', 'realization', 'dataset_domain', 'frequency', 'branding_suffix', 'grid', 'version',
              ensemble=['model', 'realization'], separator='%',
              translate_facet=translate_facet, period_pattern=period_pattern)
 
@@ -69,7 +69,7 @@ if True:
        cdef('model', '*', project=project)
        cdef('experiment', 'historical', project=project)
        cdef('realization', 'r1i1p1f*', project=project)
-       cdef('domain', 'glb', project=project)
+       cdef('dataset_domain', 'glb', project=project)
        cdef('branding_suffix', '*', project=project)
        cdef('grid', 'g*', project=project)
        cdef('version', 'latest', project=project)
@@ -79,9 +79,13 @@ if True:
 
     # ------------
     # -- Define the patterns
-    base_pattern = "${root}/CMIP7/${mip}/${institute}/${model}/${experiment}/${realization}/${domain}/"
-    base_pattern += "${frequency}/${variable}/${branding_suffix}/${grid}/${version}/"
-    base_pattern += "${variable}_${branding_suffix}_${frequency}_${domain}_${grid}_${model}_${experiment}_${realization}"
+    if atCNRM:
+        base_pattern = "${root}/${mip}/${experiment}/${realization}/"
+        base_pattern += "${variable}_${branding_suffix}_${frequency}_${dataset_domain}_${grid}_${model}_${experiment}_${realization}"
+    else:
+        base_pattern = "${root}/CMIP7/${mip}/${institute}/${model}/${experiment}/${realization}/${dataset_domain}/"
+        base_pattern += "${frequency}/${variable}/${branding_suffix}/${grid}/${version}/"
+        base_pattern += "${variable}_${branding_suffix}_${frequency}_${dataset_domain}_${grid}_${model}_${experiment}_${realization}"
     patterns = [base_pattern + "_${PERIOD}" + ".nc", base_pattern + ".nc"]
 
     # -- call the dataloc CliMAF function
