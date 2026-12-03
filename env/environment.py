@@ -97,7 +97,7 @@ date_keyword = "${PERIOD}"
 
 if onSpirit:
     #: Path for the Intake data catalog
-    intake_catalog = '/modfs/catalogs/master_latest.yml'
+    intake_catalog = '/modfs/catalogs/master.yml'
 
     #: List of projects that can have an optimized search using an intake catalog
     projects_using_intake = ["CMIP5", "CMIP6", "CORDEX", "PMIP3"]
