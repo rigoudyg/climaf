@@ -5,6 +5,7 @@
 scripts.out
 /climaf/TAGS
 examples/.ipynb_checkpoints
+scripts/.ipynb_checkpoints
 /externals/
 /doc/_build
 /README.html
