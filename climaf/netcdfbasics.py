@@ -22,7 +22,7 @@ def varOfFile(filename):
     lvars = varsOfFile(filename)
     if len(lvars) > 1:
         # Special case of IPSL-CM outputs
-        for area in ["area", "cell_area", "aire"]:
+        for area in ["area", "cell_area", "aire", "cell_fraction"]:
             if area in lvars:
                 lvars.remove(area)
         for var in lvars.copy():
